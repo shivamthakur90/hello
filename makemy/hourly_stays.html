@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Hourly Stays | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f2f5fa;
+        }
+
+        .hero {
+            background: #673ab7;
+            padding: 16px;
+            padding-bottom: 80px;
+            color: white;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin: -50px 16px 0 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-box {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .btn-search {
+            background: #008cff;
+            color: white;
+            border: none;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: 700;
+            padding: 14px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <div class="hero">
+            <div class="header">
+                <a href="index.html" style="color: white;"><i class="fa-solid fa-arrow-left"></i></a>
+                <div>Hourly Stays</div>
+                <div style="width:20px;"></div>
+            </div>
+            <div style="text-align: center; margin-bottom: 12px;">
+                <i class="fa-regular fa-clock" style="font-size: 40px; color: #ffeb3b;"></i>
+                <h2 style="font-size: 16px; margin-top: 8px;">Book hotels for 3, 6 or 9 hours</h2>
+            </div>
+        </div>
+        <div class="search-card">
+            <div class="input-box" style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-location-dot" style="color: #666;"></i>
+                <input type="text" placeholder="Enter Locality or City"
+                    style="border:none; width:100%; outline:none; font-size:14px; font-weight:bold;">
+            </div>
+            <button class="btn-search" onclick="window.location.href='hourly_results.html'">SEARCH HOTELS</button>
+        </div>
+
+        <div class="bottom-section" style="position:fixed;">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                    <a href="mytrips.html" class="pill-item "><i class="fa-solid fa-suitcase-rolling"></i><span>My
+                            Trips</span></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

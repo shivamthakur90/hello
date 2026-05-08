@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MakeMyTrip Mobile Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="mobile-container">
+        <!-- HEADER -->
+        <header class="app-header"
+            style="background: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100;">
+            <div class="header-left">
+                <button id="menu-btn" style="background:none; border:none; font-size:20px; outline:none; padding:0;"><i
+                        class="fa-solid fa-bars"></i></button>
+            </div>
+            <div class="header-right" style="display:flex; align-items:center; gap:16px;">
+                <div class="icon-item position-relative" style="font-size:20px; position:relative;">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge"
+                        style="background:#e41b55; color:white; font-size:8px; padding:2px 6px; border-radius:20px; position:absolute; top:-5px; right:-20px; font-weight:700;">new</span>
+                </div>
+                <div class="logo-text" style="font-weight:700; font-style:italic; font-size: 14px; margin-left: 12px;">
+                    <span style="color:#008cff">my</span>Cash
+                </div>
+                <a href="mybiz.html" class="logo-text biz"
+                    style="background: linear-gradient(135deg, #eb2026, #ff5722); padding: 4px 6px; border-radius: 4px; color: white; font-weight: 800; font-style: italic; text-decoration: none; font-size: 14px;">myBiz</a>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color:#007aff;"></i>
+                    <span class="search-text">Ask Myra about...</span>
+                    <i class="fa-solid fa-microphone text-blue"></i>
+                </div>
+            </div>
+
+            <!-- Top Categories -->
+            <div class="category-grid top-categories">
+                <a href="flights.html" class="cat-item" style="text-decoration:none; color:inherit;">
+                    <div class="cat-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <span>Flights</span>
+                </a>
+                <a href="hotels.html" class="cat-item" style="text-decoration:none; color:inherit;">
+                    <div class="cat-icon"><i class="fa-solid fa-building"></i></div>
+                    <span>Hotels</span>
+                </a>
+                <a href="holidays.html" class="cat-item" style="text-decoration:none; color:inherit;">
+                    <div class="cat-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+                    <span>Holiday Packages</span>
+                </a>
+                <a href="trains.html" class="cat-item" style="text-decoration:none; color:inherit;">
+                    <div class="cat-icon"><i class="fa-solid fa-train"></i></div>
+                    <span>Trains/Bus</span>
+                </a>
+            </div>
+
+            <!-- Secondary Categories Grid -->
+            <div class="category-grid secondary-categories">
+                <a href="cabs.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-solid fa-taxi"></i><span>Airport Cabs</span></a>
+                <a href="villas.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-solid fa-house"></i><span>Villas & Homestays</span></a>
+                <a href="cabs_outstation.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-solid fa-car-side"></i><span>Outstation Cabs</span></a>
+                <a href="forex.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-solid fa-money-bill-transfer"></i><span>Forex Card <br>&
+                        Currency</span></a>
+                <a href="tours.html" class="cat-item-sm position-relative"
+                    style="text-decoration:none; color:inherit; display:flex; flex-direction:column; align-items:center;">
+                    <span class="badge top-badge">new</span>
+                    <i class="fa-solid fa-hot-tub-person"></i><span>Tours &<br> Attractions</span>
+                </a>
+                <a href="hourly_stays.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-regular fa-clock"></i><span>Hourly Stays</span></a>
+                <a href="visa.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-solid fa-passport"></i><span>Visa</span></a>
+                <a href="insurance.html" style="text-decoration:none; color:inherit;" class="cat-item-sm"><i
+                        class="fa-solid fa-shield-halved"></i><span>Travel<br> Insurance</span>
+                </a>
+            </div>
+            <div class="expand-btn">
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <!-- What's New Sections -->
+            <section class="section whats-new">
+                <h2 class="section-title">What's New</h2>
+                <div class="horizontal-scroll circles">
+                    <a href="where2go.html" style="text-decoration:none; color:inherit;" class="circle-card">
+                        <div class="circle-img"
+                            style="background-image: url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80')">
+                        </div>
+                        <span>Train Seat<br>Availability...</span>
+                    </a>
+                    <a href="where2go.html" style="text-decoration:none; color:inherit;" class="circle-card">
+                        <div class="circle-img"
+                            style="background-image: url('https://images.unsplash.com/photo-1559828551-7eb928a58fba?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80')">
+                        </div>
+                        <span>MMT's Travel<br>Card is Here</span>
+                    </a>
+                    <a href="where2go.html" style="text-decoration:none; color:inherit;" class="circle-card">
+                        <div class="circle-img"
+                            style="background-image: url('https://images.unsplash.com/photo-1499856871958-5b9627545d1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80')">
+                        </div>
+                        <span>Tours &<br>Attractions</span>
+                    </a>
+                    <a href="where2go.html" style="text-decoration:none; color:inherit;" class="circle-card">
+                        <div class="circle-img"
+                            style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80')">
+                        </div>
+                        <span>Custom Cab<br>Add-ons</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Discover more than travel -->
+            <section class="section discover">
+                <h2 class="section-title">Discover more than travel</h2>
+                <div class="horizontal-scroll boxes">
+                    <div class="info-card">
+                        <i class="fa-solid fa-user-group text-blue"></i>
+                        <span>Refer & Earn</span>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-ticket text-blue"></i>
+                        <span>PNR Status</span>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-plane-arrival text-blue"></i>
+                        <span>Flight Status</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explore Hosting -->
+            <section class="section banner-section">
+                <h2 class="section-title">Explore the world of hosting</h2>
+                <div class="large-banner"
+                    style="background-image: url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <div class="banner-overlay">
+                        <h3>List your property & get extra income <i class="fa-solid fa-chevron-right"></i></h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Flagship Hotel Stores</h2>
+                <div class="horizontal-scroll large-cards">
+                    <div class="tall-card"
+                        style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">
+                        <div class="card-logo">Sterling</div>
+                        <h4>Sterling Hotels & Resorts</h4>
+                    </div>
+                    <div class="tall-card-stack">
+                        <div class="half-card"
+                            style="background-image: url('https://images.unsplash.com/photo-1542314831-c6a4d27ece08?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">
+                            <div class="card-logo">Hyatt</div>
+                            <h4>Hyatt Hotels</h4>
+                        </div>
+                        <div class="half-card"
+                            style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80')">
+                            <div class="card-logo">Iconiqa</div>
+                            <h4>Royal Orchid Hotels</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MASONRY FEED / INSPIRATION EXACTLY LIKE SCREENSHOT -->
+            <div style="display: flex; gap: 12px; padding: 0 16px; margin-top: 16px; margin-bottom: 24px;">
+                <!-- LEFT COLUMN -->
+                <div style="display: flex; flex-direction: column; flex: 1; gap: 12px;">
+                    <!-- Dharamshala -->
+                    <div
+                        style="border-radius: 16px; overflow: hidden; position: relative; background: #000; height: 160px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div
+                            style="position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1516569106096-74af3f3eb3bf?w=400&q=80') center/cover;">
+                        </div>
+                        <div
+                            style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.8));">
+                        </div>
+                        <div style="position: absolute; bottom: 0; padding: 12px; color: white;">
+                            <div style="font-weight: 800; font-size: 14px; margin-bottom: 2px; line-height: 1.2;"><i
+                                    class="fa-solid fa-location-dot"></i> Dharamshala & Mcl...</div>
+                            <div style="font-size: 10px; color: #ddd; font-weight: 500;">Spiritual Abode in<br>Himachal
+                                Pradesh</div>
+                        </div>
+                    </div>
+
+                    <!-- Fresh Finds -->
+                    <div
+                        style="border-radius: 16px; overflow: hidden; position: relative; background: #000; height: 320px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div
+                            style="position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80') center/cover;">
+                        </div>
+                        <div
+                            style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 10%, rgba(0,0,0,0.8));">
+                        </div>
+                        <div
+                            style="position: absolute; top: 0; bottom: 0; padding: 16px; color: white; display: flex; flex-direction: column; justify-content: flex-end;">
+                            <div style="font-size: 11px; color: #ddd; margin-bottom: 4px;">Top Emerging
+                                Destinations<br>for Indians</div>
+                            <div style="font-weight: 800; font-size: 20px; line-height: 1.1; margin-bottom: 12px;">Fresh
+                                Finds: Lesser-<br>known Spots to<br>Visit</div>
+                            <div><span
+                                    style="font-size: 10px; font-weight: 500; border: 1px solid rgba(255,255,255,0.7); padding: 4px 8px; border-radius: 4px;">6
+                                    Places</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Kenya Video -->
+                    <div
+                        style="border-radius: 16px; overflow: hidden; position: relative; background: #000; height: 180px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div
+                            style="position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&q=80') center/cover;">
+                        </div>
+                        <div
+                            style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.6); color: white; padding: 2px 6px; font-size: 10px; font-weight: 700; border-radius: 4px;">
+                            0:43</div>
+                        <div
+                            style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: center;">
+                            <i class="fa-solid fa-play"
+                                style="color: white; font-size: 32px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);"></i>
+                        </div>
+                        <div
+                            style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.6));">
+                        </div>
+                        <div style="position: absolute; bottom: 12px; left: 12px; right: 12px;">
+                            <div
+                                style="color: #ffeb3b; font-size: 32px; font-weight: 800; font-style: italic; line-height: 1;">
+                                Kenya <span
+                                    style="font-size: 11px; font-weight: 700; font-style: normal; color: white;">Because
+                                    we heard...</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div style="display: flex; flex-direction: column; flex: 1; gap: 12px;">
+                    <!-- Sponsored MacBook -->
+                    <div
+                        style="border-radius: 16px; background: white; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: relative; display: flex; flex-direction: column;">
+                        <div style="display:flex; justify-content: space-between; margin-bottom: 8px;">
+                            <i class="fa-brands fa-apple" style="font-size: 16px;"></i>
+                            <span
+                                style="background: #eef1f6; color: #008cff; font-size: 8px; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Learn
+                                more</span>
+                        </div>
+                        <span
+                            style="border: 1px solid #ccc; font-size: 8px; padding: 2px 6px; border-radius: 20px; color: #666; font-weight: 700; width: max-content; margin-bottom: 4px; display: inline-block;">Sponsored</span>
+                        <div
+                            style="font-weight: 800; font-size: 14px; margin-bottom: 2px; color: #141823; line-height: 1.2;">
+                            The all-new MacBook Neo</div>
+                        <div style="font-size: 10px; color: #888;">MacBook</div>
+                    </div>
+
+                    <!-- Neemrana -->
+                    <div
+                        style="border-radius: 16px; overflow: hidden; position: relative; background: #000; height: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div
+                            style="position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=80') center/cover;">
+                        </div>
+                        <div
+                            style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.8));">
+                        </div>
+                        <div style="position: absolute; bottom: 0; padding: 12px; color: white;">
+                            <div
+                                style="background: #008cff; color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; display: inline-block; margin-bottom: 8px;">
+                                4.3/5</div>
+                            <div style="font-weight: 800; font-size: 14px; line-height: 1.2; margin-bottom: 2px;">
+                                Neemrana's - Hill Fort<br>- Kesroli</div>
+                            <div style="font-size: 10px; color: #ddd;">Alwar</div>
+                        </div>
+                    </div>
+
+                    <!-- Beach -->
+                    <div
+                        style="border-radius: 16px; overflow: hidden; background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80') center/cover; height: 220px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- APP DOWNLOAD SECTION -->
+            <div
+                style="background: linear-gradient(135deg, #0a1f3f, #143560); padding: 24px 16px; margin: 16px 16px 0 16px; border-radius: 12px; color: white; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                <div>
+                    <div style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">Get the MMT App!</div>
+                    <div style="font-size: 11px; color: #b0c4de;">Scan QR or download to unlock exclusive mobile-only
+                        deals.</div>
+                </div>
+                <div style="background: white; padding: 4px; border-radius: 8px; flex-shrink: 0;">
+                    <i class="fa-solid fa-qrcode"
+                        style="color: black; font-size: 32px; display: block; margin: 4px;"></i>
+                </div>
+            </div>
+
+            <!-- SECURITY & FOOTER -->
+            <div style="padding: 32px 16px 16px 16px; text-align: center; color: #888;">
+                <div
+                    style="display: flex; justify-content: center; gap: 16px; font-size: 24px; margin-bottom: 12px; color: #ccc;">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-google-pay"></i>
+                </div>
+                <div style="font-size: 10px; font-weight: 500;">100% Secure & Safe Payments</div>
+                <div style="font-size: 10px; margin-top: 8px;">© 2026 MakeMyTrip Clone. All rights reserved.</div>
+            </div>
+
+            <!-- Spacing for bottom nav -->
+            <div style="height: 100px;"></div>
+        </main>
+
+
+        <div class="bottom-section">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item ">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item ">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item ">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDEBAR OVERLAY -->
+        <div id="sidebar-overlay" class="overlay"></div>
+
+        <!-- SIDEBAR DRAWER -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-blue-header">
+                <div class="profile-avatar">my</div>
+                <div class="profile-info">
+                    <h3>Hi Shivam</h3>
+                    <p>8882817757</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="ad-banner">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <div class="ad-text">
+                        <strong>MMT ICICI Card</strong>
+                        <p>Limited time offer – Zero Joining fee</p>
+                    </div>
+                    <span class="badge text-purple">New</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+                <div class="quick-links">
+                    <div class="q-link">
+                        <div class="icon-circle"><i class="fa-regular fa-user"></i></div><span>My Account</span>
+                    </div>
+                    <div class="q-link">
+                        <div class="icon-circle"><i class="fa-regular fa-message"></i></div><span>Support</span>
+                    </div>
+                    <div class="q-link">
+                        <div class="icon-circle"><i class="fa-regular fa-bell"></i></div><span>Notifications</span>
+                    </div>
+                </div>
+
+                <div class="list-menu">
+                    <p class="list-title">My Trips</p>
+                    <a href="mytrips.html" class="list-item">
+                        <i class="fa-solid fa-suitcase"></i>
+                        <span>View/Manage Trips</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="view_all.html" class="list-item">
+                        <i class="fa-regular fa-heart"></i>
+                        <span>Wishlist</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                </div>
+
+                <div class="promo-banner">
+                    <img class="promo-img"
+                        src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Home">
+                    <div class="promo-details">
+                        <strong>Get Started with Hosting</strong>
+                        <p>List your property & earn extra income</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+                <div class="list-menu">
+                    <p class="list-title">Rewards</p>
+                    <a href="creditcard.html" class="list-item">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Cards</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="offers.html" class="list-item">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Refer & Earn</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="offers.html" class="list-item">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span>Holidays Refer & Earn</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="wallet.html" class="list-item">
+                        <i class="fa-regular fa-star"></i>
+                        <span>MMTBLACK</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                </div>
+
+                <div class="list-menu">
+                    <p class="list-title">Settings</p>
+                    <a href="settings.html" class="list-item">
+                        <i class="fa-solid fa-flag"></i>
+                        <span><strong>Country</strong> India</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="forex.html" class="list-item">
+                        <i class="fa-solid fa-money-bill"></i>
+                        <span><strong>Currency</strong> INR</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                    <a href="settings.html" class="list-item">
+                        <i class="fa-regular fa-bell"></i>
+                        <span>Communication Preferences</span>
+                        <i class="fa-solid fa-chevron-right chevron"></i>
+                    </a>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="footer-links">
+                        <a href="rate.html">Rate Us</a> · <a href="privacy.html">Privacy Policy</a>
+                    </div>
+                    <p>App Version 10.0.1</p>
+                </div>
+            </div>
+            <div id="close-sidebar-slide" style="width: 30px; height: 100%; position: absolute; right: -30px; top: 0;">
+            </div>
+        </aside>
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>myBiz | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #000;
+            color: white;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .biz-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(rgba(4, 20, 36, 0.8), rgba(4, 20, 36, 0.95)), url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .biz-logo {
+            background: linear-gradient(to bottom, #f24a4a, #d41414);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-style: italic;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(235, 32, 38, 0.4);
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .biz-sub {
+            font-size: 13px;
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            width: 80%;
+        }
+
+        .highlight-red {
+            color: #f26457;
+        }
+
+        .benefit-box {
+            background: rgba(255, 255, 255, 0.08);
+            width: 100%;
+            border-radius: 6px;
+            padding: 14px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .ticket-box {
+            background: white;
+            border-radius: 8px;
+            width: 100%;
+            padding: 24px 16px;
+            position: relative;
+            margin-top: 24px;
+            color: #141823;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* The cutouts */
+        .ticket-box::before,
+        .ticket-box::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #041624;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+        }
+
+        .ticket-box::before {
+            left: -10px;
+        }
+
+        .ticket-box::after {
+            right: -10px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .link-blue {
+            color: #008cff;
+            text-decoration: none;
+        }
+
+        .biz-input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #eb5e28;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .biz-input::placeholder {
+            color: #aaa;
+            font-weight: 500;
+        }
+
+        .btn-continue {
+            width: 100%;
+            background: #ccc;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-weight: 700;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            margin-bottom: 16px;
+            pointer-events: none;
+        }
+
+        .or-divider {
+            text-align: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: #aaa;
+            margin-bottom: 16px;
+        }
+
+        .btn-google {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+            background: white;
+            border: 1px solid #333;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .btn-google img {
+            height: 16px;
+            margin-right: 8px;
+        }
+
+        .mint-ribbon {
+            background: #b2ebd7;
+            color: #004d40;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+            border-radius: 0 0 8px 8px;
+            width: 90%;
+            margin: -4px auto 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .terms {
+            font-size: 10px;
+            color: #888;
+            text-align: center;
+            margin-top: auto;
+            padding: 20px 0;
+            max-width: 80%;
+        }
+
+        .terms span {
+            color: #f26457;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="biz-container">
+        <a href="index.html" class="close-btn"><i class="fa-solid fa-xmark"></i></a>
+
+        <div class="biz-logo">myBiz</div>
+
+        <div class="biz-sub">
+            Preferred by <span class="highlight-red">Netflix, Godrej, Vedanta, Bajaj</span><br>
+            & <span class="highlight-red">59,000+</span> business. Join the big league!
+        </div>
+
+        <div class="benefit-box">Zero Cancellation Charges</div>
+        <div class="benefit-box">GST Invoice Assurance & Solutions</div>
+        <div class="benefit-box">Special Corporate Fares</div>
+
+        <!-- TICKET PORTION -->
+        <div class="ticket-box">
+            <div class="top-row">
+                <div style="color: #999;">LOGIN/ SIGNUP</div>
+                <a href="forgot.html" class="link-blue">Forgot Login ID ?</a>
+            </div>
+
+            <input type="email" class="biz-input" placeholder="Enter Work Email ID">
+
+            <button class="btn-continue">CONTINUE</button>
+
+            <div class="or-divider">-OR-</div>
+
+            <button class="btn-google" onclick="window.location.href='index.html'">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                Google Business Account
+            </button>
+        </div>
+
+        <!-- MINT RIBBON -->
+        <div class="mint-ribbon">
+            <i class="fa-solid fa-gift" style="margin-right: 4px; color: #2e7d32;"></i> Free Date-change & Cancellation
+            with myBiz fare
+        </div>
+
+        <div class="terms">
+            By proceeding, you agree to MakeMyTrip's <span>Terms of<br>Use, Terms of Services</span> and
+            <span>Privacy</span>
+        </div>
+    </div>
+</body>
+
+</html>

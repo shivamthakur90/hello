@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flights | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .flight-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .flight-time {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .flight-city {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .flight-duration {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4px;
+            flex: 1;
+            margin: 0 16px;
+        }
+
+        .flight-price {
+            font-weight: 700;
+            color: #eb2026;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <header class="app-header">
+            <div class="header-left">
+                <a href="index.html" style="text-decoration:none; color:inherit;"><i
+                        class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <div style="font-weight:600; font-size: 16px;">Flight Search</div>
+            <div class="header-right" style="width: 24px;"></div>
+        </header>
+
+        <main class="main-content" style="padding: 16px;">
+            <div
+                style="background: white; padding: 24px; border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 24px;">
+                <div
+                    style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; margin-bottom: 16px;">
+                    <div>
+                        <p style="font-size: 12px; color: var(--text-muted);">From</p>
+                        <input type="text" id="flight-from" value="Delhi" style="font-size: 20px; font-weight: 700; border: none; outline: none; background: transparent; width: 100%; border-bottom: 2px solid var(--primary-blue); padding-bottom: 4px;">
+                        <p style="font-size: 10px; color: var(--text-muted);">DEL, Indira Gandhi Intl</p>
+                    </div>
+                    <div style="display: flex; align-items: center; color: var(--primary-blue);">
+                        <i class="fa-solid fa-right-left"></i>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="font-size: 12px; color: var(--text-muted);">To</p>
+                        <input type="text" id="flight-to" value="Mumbai" style="font-size: 20px; font-weight: 700; text-align: right; border: none; outline: none; background: transparent; width: 100%; border-bottom: 2px solid var(--primary-blue); padding-bottom: 4px;">
+                        <p style="font-size: 10px; color: var(--text-muted);">BOM, Chhatrapati Shivaji</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                    <div style="flex: 1; border-right: 1px solid var(--border-light);">
+                        <p style="font-size: 12px; color: var(--text-muted);">Departure Date</p>
+                        <input type="date" value="2026-10-15" style="font-size: 16px; font-family: inherit; font-weight: 700; border: none; outline: none; background: transparent; width: 100%; margin-top: 4px;">
+                    </div>
+                    <div style="flex: 1; padding-left: 16px;">
+                        <p style="font-size: 12px; color: var(--text-muted);">Travellers</p>
+                        <input type="text" value="1 Adult, Economy" style="font-size: 16px; font-family: inherit; font-weight: 700; border: none; outline: none; background: transparent; width: 100%; margin-top: 4px;">
+                    </div>
+                </div>
+
+                <button onclick="let f = document.getElementById('flight-from') ? document.getElementById('flight-from').value : 'DEL'; let t = document.getElementById('flight-to') ? document.getElementById('flight-to').value : 'BOM'; window.location.href='flight_results.html?from='+encodeURIComponent(f)+'&to='+encodeURIComponent(t)"
+                    style="background: var(--primary-blue); color: white; border: none; padding: 14px 24px; border-radius: 8px; font-weight: 700; width: 100%; font-size: 16px;">Search
+                    Flights</button>
+            </div>
+
+            <div style="height: 100px;"></div>
+        </main>
+
+        
+        <div class="bottom-section">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item ">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item ">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item ">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

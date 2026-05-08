@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Holiday Packages | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f2f5fa;
+        }
+
+        .hero {
+            background: linear-gradient(to bottom, #112c55, #f2f5fa);
+            padding: 16px;
+            padding-bottom: 300px;
+            color: white;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: 70px;
+            z-index: 10;
+        }
+
+        .input-box {
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+
+        .input-box:last-of-type {
+            border-bottom: none;
+            border-bottom: 1px solid #eee;
+        }
+
+        .icon-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #888;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .val {
+            font-size: 18px;
+            font-weight: 700;
+            color: #141823;
+        }
+
+        .sub-val {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .btn-search {
+            background: linear-gradient(90deg, #ff7135, #eb2026);
+            color: white;
+            border: none;
+            width: 100%;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 14px;
+            margin-top: 16px;
+            margin-bottom: -32px;
+            box-shadow: 0 4px 10px rgba(235, 32, 38, 0.4);
+            z-index: 11;
+            position: relative;
+        }
+
+        .content {
+            margin-top: -80px;
+            padding: 0 16px 100px 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #141823;
+        }
+
+        .grid {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+        }
+
+        .grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            min-width: 140px;
+            border-radius: 12px;
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-img {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-body {
+            padding: 12px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: #141823;
+            margin-bottom: 4px;
+        }
+
+        .card-price {
+            color: #eb2026;
+            font-weight: 800;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <div class="hero">
+            <div class="header">
+                <a href="index.html" style="color: white;"><i class="fa-solid fa-arrow-left"></i></a>
+                <div>Holiday Packages</div>
+                <div><i class="fa-solid fa-headset"></i></div>
+            </div>
+
+            <div class="search-card">
+                <div class="input-box">
+                    <div class="icon-label"><i class="fa-solid fa-location-dot"></i> FROM CITY</div>
+                    <div class="val">New Delhi</div>
+                </div>
+                <div class="input-box">
+                    <div class="icon-label"><i class="fa-solid fa-location-arrow"></i> TO DESTINATION</div>
+                    <div class="val" style="color: #aaa;">e.g. Maldives, Kerala</div>
+                </div>
+                <div style="display: flex;">
+                    <div class="input-box" style="flex:1; border-right: 1px solid #eee;">
+                        <div class="icon-label"><i class="fa-regular fa-calendar"></i> DEPARTURE</div>
+                        <div class="val">Any Time</div>
+                    </div>
+                    <div class="input-box" style="flex:1; padding-left: 12px;">
+                        <div class="icon-label"><i class="fa-solid fa-users"></i> ROOMS & GUESTS</div>
+                        <div class="val">1 Room <br><span class="sub-val">2 Adults</span></div>
+                    </div>
+                </div>
+                <button class="btn-search" onclick="window.location.href='holidays_results.html'">SEARCH</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="title">Trending Indian Destinations</div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1593693397690-362cb9666cb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Kerala</div>
+                        <div class="card-price">₹14,500 <span
+                                style="font-size:10px; font-weight:500; color:#888;">/person</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Goa</div>
+                        <div class="card-price">₹11,000 <span
+                                style="font-size:10px; font-weight:500; color:#888;">/person</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-section" style="position:fixed;">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                    <a href="mytrips.html" class="pill-item "><i class="fa-solid fa-suitcase-rolling"></i><span>My
+                            Trips</span></a>
+                    <a href="where2go.html" class="pill-item "><i
+                            class="fa-solid fa-compass"></i><span>Where2Go</span></a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

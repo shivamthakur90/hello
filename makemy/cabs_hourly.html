@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Cab Search | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f2f5fa;
+        }
+
+        .cab-bg {
+            background: linear-gradient(180deg, #ffffff 0%, #e2effa 20%, #f2f5fa 50%);
+            padding: 16px;
+            min-height: 100vh;
+            padding-bottom: 120px;
+        }
+
+        .header-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #141823;
+        }
+
+        .tabs-container {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 12px 4px;
+            color: #4a4a4a;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .tab.active {
+            background: #eef7ff;
+            color: #008cff;
+            border: 1px solid #008cff;
+            border-radius: 8px;
+            margin: -1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flight-track {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .flight-track-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 2px;
+            color: #141823;
+        }
+
+        .flight-track-sub {
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .search-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            position: relative;
+            border: 1px solid #e0e6ed;
+            padding-top: 12px;
+        }
+
+        .input-row {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f2f2f2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .input-row:last-child {
+            border-bottom: none;
+        }
+
+        .input-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .input-field {
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            outline: none;
+            width: 100%;
+            color: #141823;
+            background: transparent;
+        }
+
+        .input-field::placeholder {
+            color: #141823;
+            font-weight: 600;
+        }
+
+        .btn-search {
+            background: #008cff;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            border: none;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .ai-banner {
+            background: linear-gradient(135deg, #f5f0ff, #eef7ff);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            border: 1px solid #e6e0f5;
+        }
+
+        .ai-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #4b2df4;
+            font-size: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .ai-text {
+            flex: 1;
+            font-weight: 700;
+            font-size: 13px;
+            color: #141823;
+        }
+
+        .ai-btn {
+            background: white;
+            border: 1px solid #008cff;
+            color: #008cff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #141823;
+        }
+
+        /* The custom connection dots */
+        .conn-dot {
+            display: flex;
+            align-items: center;
+        }
+
+        .conn-dot::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #666;
+            margin-right: 4px;
+            box-shadow: 0 0 0 2px #ddd;
+        }
+
+        .conn-line {
+            width: 12px;
+            height: 1px;
+            background: #ccc;
+            margin-right: 4px;
+        }
+
+        .conn-container {
+            display: flex;
+            align-items: center;
+            width: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <!-- HEADER -->
+        <header class="app-header" style="box-shadow: none;">
+            <div class="header-left">
+                <a href="index.html" style="text-decoration:none; color:#141823; font-size: 20px;"><i
+                        class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <div class="header-title">Cab Search</div>
+            <div class="header-right" style="width: 24px;"></div>
+        </header>
+
+        <div class="cab-bg">
+            <!-- TABS -->
+            <div class="tabs-container">
+                <a href="cabs_outstation.html" class="tab">Outstation</a>
+                <a href="cabs.html" class="tab">Airport</a>
+                <a href="cabs_hourly.html" class="tab active">Hourly Rentals</a>
+            </div>
+
+            <!-- TRACKING INFO -->
+            <div class="flight-track">
+                <i class="fa-solid fa-clock-rotate-left" style="font-size: 28px; color: #666;"></i>
+                <div>
+                    <div class="flight-track-title">Book a cab by the hour</div>
+                    <div class="flight-track-sub" style="color: #008cff; font-weight: 600;">Multiple stops, one cab <i
+                            class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></div>
+                </div>
+            </div>
+
+            <!-- INPUT FORM -->
+            <div style="position: relative;">
+                <div class="search-card">
+                    <!-- FROM -->
+                    <div class="input-row">
+                        <div class="conn-container">
+                            <span class="conn-dot"></span><span class="conn-line"></span>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="input-label">PICKUP CITY / ADDRESS</div>
+                            <input type="text" class="input-field" placeholder="Enter pickup location" id="cab-from">
+                        </div>
+                    </div>
+
+                    <!-- PACKAGE -->
+                    <div class="input-row">
+                        <div class="conn-container" style="color: #bbb;"><i class="fa-solid fa-box-open"></i></div>
+                        <div style="flex: 1;">
+                            <div class="input-label">SELECT PACKAGE</div>
+                            <input type="text" class="input-field" value="2 hrs 20 kms" readonly
+                                style="cursor: pointer;">
+                        </div>
+                        <i class="fa-solid fa-chevron-down" style="color: #008cff;"></i>
+                    </div>
+
+                    <!-- DATE -->
+                    <div class="input-row"
+                        style="background: #f9fbfd; border-radius: 0 0 12px 12px; border-top: 1px solid #f2f2f2;">
+                        <div class="conn-container" style="color: #bbb;"><i class="fa-regular fa-calendar"></i></div>
+                        <div style="flex: 1;">
+                            <div class="input-label">TRIP START</div>
+                            <div style="display: flex; gap: 8px; align-items: baseline;">
+                                <span style="font-size: 16px; color: #141823;">Mon</span>
+                                <span style="font-size: 18px; font-weight: 800; color: #141823;">13 Apr</span>
+                                <span style="font-size: 14px; color: #666;">2026</span>
+                            </div>
+                            <div style="font-size: 13px; color: #4a4a4a; margin-top: 4px; font-weight: 600;">10:00 AM
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH BTN -->
+            <button class="btn-search" onclick="window.location.href='mytrips.html';">SEARCH</button>
+
+            <!-- AI BANNER -->
+            <div class="ai-banner">
+                <div class="ai-icon"><i class="fa-solid fa-robot"></i></div>
+                <div class="ai-text">Plan your trip using voice or text</div>
+                <div class="ai-btn">Search</div>
+            </div>
+
+            <div
+                style="background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 24px;">
+                <div style="display: flex; gap: 16px; align-items: center;">
+                    <i class="fa-solid fa-shield-halved" style="font-size: 32px; color: #2e7d32;"></i>
+                    <div>
+                        <div style="font-size: 14px; font-weight: 800; color: #141823; margin-bottom: 4px;">MMT Safety
+                            Promise</div>
+                        <div style="font-size: 12px; color: #666;">Top-rated partner cabs, fully sanitized and tracked
+                            to keep you totally secure.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PILL NAV FOOTER -->
+        <div class="bottom-section">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item ">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item ">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item ">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

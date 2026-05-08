@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Flight Results | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: auto;
+            background: white;
+            padding: 12px 16px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .timeline::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dt-card {
+            background: #f2f5fa;
+            border: 1px solid #e0e6ed;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 60px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .dt-card.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .dt-day {
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .dt-date {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .flight-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .fc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .fc-carrier {
+            font-size: 12px;
+            font-weight: 600;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fc-carrier img {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .fc-mid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .fc-time {
+            font-weight: 800;
+            font-size: 18px;
+            color: #141823;
+        }
+
+        .fc-city {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .fc-duration {
+            flex: 1;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: #555;
+            position: relative;
+            margin: 0 16px;
+        }
+
+        .fc-duration::before {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #ccc;
+        }
+
+        .fc-duration i {
+            color: var(--primary-blue);
+            position: relative;
+            top: -2px;
+        }
+
+        .fc-bot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            border-top: 1px dashed #eee;
+            padding-top: 12px;
+        }
+
+        .fc-price {
+            font-weight: 800;
+            color: #eb2026;
+            font-size: 18px;
+        }
+
+        .book-btn {
+            background: #eb2026;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <!-- HEADER -->
+        <header class="app-header" style="box-shadow: none;">
+            <div class="header-left">
+                <a href="flights.html" style="text-decoration:none; color:inherit;"><i
+                        class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <div style="font-weight:600; font-size: 16px; text-align: center;">
+                <span id="display-route">DEL <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i> BOM</span><br>
+                <span style="font-size: 10px; font-weight: 400; color: #666;">15 Oct · 1 Adult</span>
+            </div>
+            <div class="header-right" style="width: 24px;"><i class="fa-solid fa-sliders"></i></div>
+        </header>
+
+        <div class="timeline">
+            <div class="dt-card">
+                <div class="dt-day">Tue</div>
+                <div class="dt-date">13 Oct</div>
+            </div>
+            <div class="dt-card">
+                <div class="dt-day">Wed</div>
+                <div class="dt-date">14 Oct</div>
+            </div>
+            <div class="dt-card active">
+                <div class="dt-day">Thu</div>
+                <div class="dt-date">15 Oct</div>
+            </div>
+            <div class="dt-card">
+                <div class="dt-day">Fri</div>
+                <div class="dt-date">16 Oct</div>
+            </div>
+            <div class="dt-card">
+                <div class="dt-day">Sat</div>
+                <div class="dt-date">17 Oct</div>
+            </div>
+        </div>
+
+        <main class="main-content" style="padding: 16px; padding-bottom: 150px; background: #eef1f6;">
+            <!-- FLIGHT 1 -->
+            <div class="flight-card">
+                <div class="fc-top">
+                    <div class="fc-carrier"><img
+                            src="https://media.istockphoto.com/id/1137971264/vector/airplane-fly-out-logo-plane-taking-off-stylized-sign.jpg?s=612x612&w=0&k=20&c=zXvXEDyXQn4w6_uE_BwHh_aE2qg93vP88tP-lCg59zU="
+                            alt="logo"> IndiGo</div>
+                    <span style="font-size: 10px; color: #eb2026; font-weight: 700;">Cheapest</span>
+                </div>
+                <div class="fc-mid">
+                    <div style="text-align: left;">
+                        <div class="fc-time">06:00</div>
+                        <div class="fc-city from-city">DEL</div>
+                    </div>
+                    <div class="fc-duration">
+                        2h 10m<br><i class="fa-solid fa-plane"></i>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="fc-time">08:10</div>
+                        <div class="fc-city to-city">BOM</div>
+                    </div>
+                </div>
+                <div class="fc-bot">
+                    <div>
+                        <div class="fc-price">₹ 4,350</div>
+                        <div style="font-size: 10px; color: #888;">per adult</div>
+                    </div>
+                    <button class="book-btn" onclick="window.location.href='mytrips.html'">BOOK NOW</button>
+                </div>
+            </div>
+
+            <!-- FLIGHT 2 -->
+            <div class="flight-card">
+                <div class="fc-top">
+                    <div class="fc-carrier"><img
+                            src="https://media.istockphoto.com/id/1137971264/vector/airplane-fly-out-logo-plane-taking-off-stylized-sign.jpg?s=612x612&w=0&k=20&c=zXvXEDyXQn4w6_uE_BwHh_aE2qg93vP88tP-lCg59zU="
+                            alt="logo"> Vistara</div>
+                    <span style="font-size: 10px; color: #008cff; font-weight: 700;">Fastest</span>
+                </div>
+                <div class="fc-mid">
+                    <div style="text-align: left;">
+                        <div class="fc-time">09:30</div>
+                        <div class="fc-city from-city">DEL</div>
+                    </div>
+                    <div class="fc-duration">
+                        2h 05m<br><i class="fa-solid fa-plane"></i>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="fc-time">11:35</div>
+                        <div class="fc-city to-city">BOM</div>
+                    </div>
+                </div>
+                <div class="fc-bot">
+                    <div>
+                        <div class="fc-price">₹ 5,800</div>
+                        <div style="font-size: 10px; color: #888;">per adult</div>
+                    </div>
+                    <button class="book-btn" onclick="window.location.href='mytrips.html'">BOOK NOW</button>
+                </div>
+            </div>
+
+            <!-- FLIGHT 3 -->
+            <div class="flight-card">
+                <div class="fc-top">
+                    <div class="fc-carrier"><img
+                            src="https://media.istockphoto.com/id/1137971264/vector/airplane-fly-out-logo-plane-taking-off-stylized-sign.jpg?s=612x612&w=0&k=20&c=zXvXEDyXQn4w6_uE_BwHh_aE2qg93vP88tP-lCg59zU="
+                            alt="logo"> Air India</div>
+                </div>
+                <div class="fc-mid">
+                    <div style="text-align: left;">
+                        <div class="fc-time">14:00</div>
+                        <div class="fc-city from-city">DEL</div>
+                    </div>
+                    <div class="fc-duration">
+                        2h 20m<br><i class="fa-solid fa-plane"></i>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="fc-time">16:20</div>
+                        <div class="fc-city to-city">BOM</div>
+                    </div>
+                </div>
+                <div class="fc-bot">
+                    <div>
+                        <div class="fc-price">₹ 5,100</div>
+                        <div style="font-size: 10px; color: #888;">per adult</div>
+                    </div>
+                    <button class="book-btn" onclick="window.location.href='mytrips.html'">BOOK NOW</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- PILL NAV FOOTER -->
+        <div class="bottom-section" style="position: fixed; bottom: 0;">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item ">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item ">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item ">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        let from = params.get('from');
+        let to = params.get('to');
+        if(from && to) {
+            from = from.substring(0, 3).toUpperCase();
+            to = to.substring(0, 3).toUpperCase();
+            document.getElementById('display-route').innerHTML = from + ' <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i> ' + to;
+            
+            document.querySelectorAll('.from-city').forEach(el => el.textContent = from);
+            document.querySelectorAll('.to-city').forEach(el => el.textContent = to);
+        }
+    </script>
+</body>
+
+</html>

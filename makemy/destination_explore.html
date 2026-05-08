@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Where to Go | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f2f5fa;
+        }
+
+        .top-header {
+            background: white;
+            padding: 16px 16px 8px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .title-text h1 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #141823;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .title-text p {
+            font-size: 11px;
+            color: #666;
+            margin: 2px 0 0 0;
+        }
+
+        .search-icon {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .filters-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .filters-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #4a4a4a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .content {
+            padding: 16px;
+            padding-bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dest-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .dest-img-container {
+            position: relative;
+            height: 260px;
+        }
+
+        .dest-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .dot.active {
+            width: 16px;
+            background: #008cff;
+            border-radius: 4px;
+        }
+
+        .dest-body {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            margin-top: -20px;
+            position: relative;
+            padding: 16px;
+        }
+
+        .dest-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #141823;
+            margin-bottom: 4px;
+        }
+
+        .dest-sub {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .season-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .season-badge-tag {
+            background: #38bdf8;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .highlights-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #141823;
+            margin-bottom: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+        }
+
+        .highlights-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .highlight-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            width: 60px;
+        }
+
+        .highlight-item i {
+            font-size: 20px;
+            color: #4a4a4a;
+        }
+
+        .highlight-item span {
+            font-size: 10px;
+            color: #141823;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <!-- HEADER -->
+        <div class="top-header">
+            <div class="header-main">
+                <div class="header-title">
+                    <a href="index.html" style="color: #141823; font-size: 20px;"><i
+                            class="fa-solid fa-chevron-left"></i></a>
+                    <div class="title-text">
+                        <h1>Delhi <i class="fa-solid fa-chevron-down" style="color: #008cff; font-size: 12px;"></i></h1>
+                        <p>Your Location</p>
+                    </div>
+                </div>
+                <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            </div>
+
+            <div class="filters-scroll">
+                <div class="filter-pill">All Filters <i class="fa-solid fa-sliders"></i></div>
+                <div class="filter-pill">Where to? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="filter-pill">Travel Vibe <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="filter-pill">Travel Month <i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- COORG CARD -->
+            <div class="dest-card" onclick="window.location.href='holidays_results.html'" style="cursor: pointer;">
+                <div class="dest-img-container">
+                    <img src="https://images.unsplash.com/photo-1593693397690-362cb9666cb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Coorg" class="dest-img">
+                    <div class="heart-btn"><i class="fa-regular fa-heart"></i></div>
+                    <div class="carousel-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <div class="dest-body">
+                    <div class="dest-title">Coorg</div>
+                    <div class="dest-sub">Scenic Hill Station in Karnataka</div>
+                    <div class="season-badge">
+                        <div class="season-badge-tag" style="background: #2dd4bf;">Mar-May</div>
+                        <span>is Peak Season</span>
+                    </div>
+
+                    <div class="highlights-title">Highlights</div>
+                    <div class="highlights-grid">
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                            <span>Misty Hills</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-leaf"></i>
+                            <span>Coffee Plantations</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-house-chimney-window"></i>
+                            <span>Spice Estates</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-water"></i>
+                            <span>Scenic Waterfalls</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-person-hiking"></i>
+                            <span>Trekking Trails</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OOTY CARD -->
+            <div class="dest-card" onclick="window.location.href='holidays_results.html'" style="cursor: pointer;">
+                <div class="dest-img-container">
+                    <img src="https://images.unsplash.com/photo-1589136153721-a3f5b72120db?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Ooty" class="dest-img">
+                    <div class="heart-btn"><i class="fa-regular fa-heart"></i></div>
+                    <div class="carousel-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <div class="dest-body">
+                    <div class="dest-title">Ooty</div>
+                    <div class="dest-sub">Queen of Hill Stations</div>
+                    <div class="season-badge">
+                        <div class="season-badge-tag" style="background: #2dd4bf;">Apr-Jun</div>
+                        <span>is Peak Season</span>
+                    </div>
+
+                    <div class="highlights-title">Highlights</div>
+                    <div class="highlights-grid">
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-train-tram"></i>
+                            <span>Toy Train</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-tree"></i>
+                            <span>Botanical Gardens</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-water"></i>
+                            <span>Ooty Lake</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-leaf"></i>
+                            <span>Tea Estates</span>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Viewpoints</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PILL NAV FOOTER -->
+        <div class="bottom-section">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item active">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Villas & Homestays | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: white;
+        }
+
+        .hero-section {
+            height: 340px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80') center/cover;
+            position: relative;
+            padding-top: 16px;
+        }
+
+        .hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .hero-title {
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            padding: 0 16px;
+        }
+
+        .hero-text h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-text p {
+            font-size: 11px;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 65px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            width: 16px;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .search-modal {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 24px 16px 100px 16px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .promo-banner {
+            background: #e0f7f4;
+            border: 1px solid #b2dfdb;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .promo-icon {
+            color: #00796b;
+            font-size: 24px;
+        }
+
+        .promo-text h4 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #141823;
+            margin-bottom: 2px;
+        }
+
+        .promo-text p {
+            font-size: 12px;
+            color: #141823;
+            margin: 0;
+        }
+
+        .input-box {
+            border: 1px solid #d4e0eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #008cff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .split-input {
+            display: flex;
+            background: #f2f5fa;
+            border: 1px solid #d4e0eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .split-left,
+        .split-right {
+            flex: 1;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #141823;
+        }
+
+        .split-right {
+            text-align: right;
+        }
+
+        .nights-pill {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 1px solid #d4e0eb;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #888;
+            z-index: 2;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-search {
+            background: linear-gradient(90deg, #3cc0ff, #005fdf);
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 16px;
+            text-align: center;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 95, 223, 0.3);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #141823;
+            margin-bottom: 16px;
+        }
+
+        .explore-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+
+        .explore-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .explore-card {
+            min-width: 140px;
+            height: 180px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <!-- HERO SECTION -->
+        <div class="hero-section">
+            <div class="hero-header">
+                <a href="index.html" class="icon-btn"><i class="fa-solid fa-chevron-left"></i></a>
+                <div class="hero-title">Villas & Homestays</div>
+                <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+            </div>
+
+            <div class="hero-text">
+                <h1>Insta-worthy Stays</h1>
+                <p>Scenic Views • Unique Architecture • Aesthetic Interiors</p>
+            </div>
+
+            <div class="hero-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <!-- SEARCH MODAL -->
+        <div class="search-modal">
+            <div class="promo-banner">
+                <div class="promo-icon"><i class="fa-solid fa-certificate"></i><i class="fa-solid fa-percent"
+                        style="font-size: 10px; position:absolute; margin-left:-16px; margin-top:7px; color:white;"></i>
+                </div>
+                <div class="promo-text">
+                    <h4>Get up to 20% Off* on your Stays</h4>
+                    <p>Use coupon code <strong>MMTNEW</strong> to avail discount</p>
+                </div>
+            </div>
+
+            <div class="input-box" id="city-input">
+                CITY, NAME, PROPERTY NAME
+            </div>
+
+            <div class="split-input">
+                <div class="split-left">CHECK-IN</div>
+                <div class="nights-pill">0 Nights</div>
+                <div class="split-right">CHECK-OUT</div>
+                <!-- Optional diagonal line effect under pill -->
+                <div
+                    style="position:absolute; width: 1px; height: 40px; background: #ccc; left:50%; top:50%; transform: translate(-50%, -50%) rotate(25deg); z-index:1;">
+                </div>
+            </div>
+
+            <div class="input-box" style="color: #141823; background:#f2f5fa;">
+                GUESTS
+            </div>
+
+            <button class="btn-search" onclick="window.location.href='hotel_results.html'">SEARCH</button>
+
+            <!-- EXPLORE COLLECTIONS -->
+            <div class="section-title">Explore Collections</div>
+            <div class="explore-scroll">
+                <div class="explore-card"
+                    style="background-image: url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                </div>
+                <div class="explore-card"
+                    style="background-image: url('https://images.unsplash.com/photo-1542314831-c6a4d27ece08?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                </div>
+                <div class="explore-card"
+                    style="background-image: url('https://images.unsplash.com/photo-1444723121867-7a241cacace9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                </div>
+            </div>
+        </div>
+
+        <!-- PILL NAV FOOTER -->
+        <div class="bottom-section">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item ">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item ">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item ">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

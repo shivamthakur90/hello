@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>Trains/Bus | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .transport-tabs {
+            display: flex;
+            background: #e5f2ff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .t-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        .t-tab.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <header class="app-header">
+            <div class="header-left">
+                <a href="index.html" style="text-decoration:none; color:inherit;"><i
+                        class="fa-solid fa-chevron-left"></i></a>
+            </div>
+            <div style="font-weight:600; font-size: 16px;">Trains & Bus</div>
+            <div class="header-right" style="width: 24px;"></div>
+        </header>
+
+        <main class="main-content" style="padding: 16px;">
+            <div style="background: white; padding: 24px; border-radius: 16px; box-shadow: var(--shadow);">
+                <div class="transport-tabs">
+                    <div class="t-tab active"><i class="fa-solid fa-train"></i> Trains</div>
+                    <div class="t-tab"><i class="fa-solid fa-bus"></i> Bus</div>
+                </div>
+
+                <div
+                    style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; margin-bottom: 16px;">
+                    <div style="flex: 1;">
+                        <p style="font-size: 12px; color: var(--text-muted);">From</p>
+                        <input type="text" value="Delhi" style="font-size: 20px; font-weight: 700; border: none; outline: none; background: transparent; width: 100%; border-bottom: 2px solid var(--primary-blue); padding-bottom: 4px;">
+                        <p style="font-size: 10px; color: var(--text-muted);">New Delhi Railway Station</p>
+                    </div>
+                    <div style="display: flex; align-items: center; color: var(--primary-blue);">
+                        <i class="fa-solid fa-right-left"></i>
+                    </div>
+                    <div style="text-align: right; flex: 1;">
+                        <p style="font-size: 12px; color: var(--text-muted);">To</p>
+                        <input type="text" value="Jaipur" style="font-size: 20px; font-weight: 700; text-align: right; border: none; outline: none; background: transparent; width: 100%; border-bottom: 2px solid var(--primary-blue); padding-bottom: 4px;">
+                        <p style="font-size: 10px; color: var(--text-muted);">Jaipur Junction</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <p style="font-size: 12px; color: var(--text-muted);">Travel Date</p>
+                    <input type="date" value="2026-10-16" style="font-size: 16px; font-family: inherit; font-weight: 700; border: none; outline: none; background: transparent; width: 100%; border-bottom: 2px solid var(--primary-blue); margin-top: 4px; padding-bottom: 4px;">
+                </div>
+
+                <button onclick="window.location.href='index.html'"
+                    style="background: var(--primary-blue); color: white; border: none; padding: 14px 24px; border-radius: 8px; font-weight: 700; width: 100%; font-size: 16px;"onclick="window.location.href='where2go.html'">Search</button>
+            </div>
+
+            <div
+                style="margin-top: 16px; padding: 16px; background: white; border-radius: 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px;">
+                <i class="fa-solid fa-tags" style="color: #ff9900; font-size: 24px;"></i>
+                <div>
+                    <h4 style="font-size: 14px;">Great Offers on Train Bookings</h4>
+                    <p style="font-size: 12px; color: var(--text-muted);">Use code: TRAINMMT</p>
+                </div>
+            </div>
+        </main>
+
+        
+        <div class="bottom-section">
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item ">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item ">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="creditcard.html" class="pill-item ">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.querySelectorAll('.t-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.t-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

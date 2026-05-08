@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-Scale=1.0, user-scalable=no">
+    <title>My Trips | MakeMyTrip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #eef1f6;
+            color: #141823;
+            overflow-x: hidden;
+        }
+
+        #mobile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            background: #eef1f6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            color: #333;
+        }
+
+        .header a {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .empty-state {
+            text-align: center;
+            margin-top: 40px;
+            padding: 0 16px;
+        }
+
+        .empty-state h2 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: #141823;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 16px;
+            padding: 0 16px 24px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-left: calc(50% - 130px);
+            /* Centers the middle card slightly */
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .c-card {
+            min-width: 260px;
+            height: 380px;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            scroll-snap-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-end;
+            padding: 16px 20px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .c-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.8));
+            border-radius: 20px;
+        }
+
+        .c-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .c-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            flex: 1;
+            text-transform: uppercase;
+        }
+
+        .icon-circle-right {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .bottom-section {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            z-index: 1000;
+            padding: 0 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ad-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .ad-banner {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            border: 1px solid #ddd;
+        }
+
+        .ad-label {
+            position: absolute;
+            bottom: -16px;
+            right: 4px;
+            font-size: 10px;
+            color: #888;
+        }
+
+        .nav-wrapper {
+            position: relative;
+            margin-top: 16px;
+        }
+
+        .pill-nav {
+            background: white;
+            border-radius: 40px;
+            padding: 12px 100px 12px 24px;
+            /* Room for mic btn on right */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .pill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #555;
+            font-size: 10px;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .pill-item i {
+            font-size: 22px;
+        }
+
+        .pill-item.active {
+            color: #008cff;
+            font-weight: 700;
+        }
+
+        .badge-nav-red {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #eb2026;
+            color: white;
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .mic-btn-container {
+            position: absolute;
+            right: 12px;
+            top: -12px;
+            z-index: 2;
+        }
+
+        .mic-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #e2eafc, #8ca8ff, #5961ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 16px rgba(89, 97, 255, 0.4);
+            border: 4px solid white;
+            color: white;
+            font-size: 26px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="mobile-container">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>My Trips</h1>
+            <a href="add_booking.html"><i class="fa-solid fa-plus"></i> Add Booking</a>
+        </header>
+
+        <main>
+            <div class="empty-state">
+                <h2>No bookings yet</h2>
+                <p>Start exploring for your next trip</p>
+            </div>
+
+            <div class="carousel-container" id="carousel">
+                <div class="c-card" onclick="window.location.href='destination_explore.html'; cursor: pointer;"
+                    style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); opacity: 0.8; transform: scale(0.95); margin-right: -8px;">
+                    <span class="c-title">BEACH</span>
+                    <div class="icon-circle-right"><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="c-card" onclick="window.location.href='destination_explore.html'; cursor: pointer;"
+                    style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                    <span class="c-title">MOUNTAIN</span>
+                    <div class="icon-circle-right"><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="c-card" onclick="window.location.href='destination_explore.html'; cursor: pointer;"
+                    style="background-image: url('https://images.unsplash.com/photo-1498307833015-e7b400441eb8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'); opacity: 0.8; transform: scale(0.95); margin-left: -8px;">
+                    <span class="c-title">ROMANTIC</span>
+                    <div class="icon-circle-right"><i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+            </div>
+        </main>
+
+        <div class="bottom-section">
+            <div class="ad-container">
+                <!-- Using a placeholder mimicking the diamond ad from the screenshot -->
+                <img src="https://tpc.googlesyndication.com/simgad/16147631165215982885?sqp=4sqPyQQ7QjkqNxABHQAAtEIgASgBMAk4A0DwkwlYAWBfcAKAAQGIAQGdAQAAgD-oAQGwAYCt4gS4AV_FAS2ynT4&rs=AOvVaw2sD1p0P6Jc8kP7Wz1U2y8k9QeDqw"
+                    alt="Ad" class="ad-banner" style="object-fit: cover; height: 60px;">
+                <span class="ad-label">Ad <i class="fa-solid fa-circle-info"></i></span>
+            </div>
+
+            <div class="nav-wrapper">
+                <nav class="pill-nav">
+                    <a href="index.html" class="pill-item">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="mytrips.html" class="pill-item active">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="where2go.html" class="pill-item">
+                        <div style="position: relative;">
+                            <i class="fa-solid fa-compass"></i>
+                            <span class="badge-nav-red">new</span>
+                        </div>
+                        <span>Where2Go</span>
+                    </a>
+                    <a href="#" class="pill-item">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Gift Card</span>
+                    </a>
+                </nav>
+                <div class="mic-btn-container">
+                    <div class="mic-btn">
+                        <i class="fa-solid fa-microphone"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // basic scroll snapping centering helper
+        const carousel = document.getElementById('carousel');
+        setTimeout(() => {
+            // scroll to make the middle card front and center
+            carousel.scrollTo({
+                left: carousel.clientWidth / 2 + 60,
+                behavior: 'smooth'
+            });
+        }, 100);
+    </script>
+</body>
+
+</html>
